@@ -1,0 +1,6 @@
+# No external dependencies required for the basic catalog.
+# Add your agent framework dependencies here, for example:
+# openai
+# anthropic
+# langchain
+# crewai
