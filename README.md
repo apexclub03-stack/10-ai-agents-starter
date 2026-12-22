@@ -46,35 +46,46 @@ ollama pull qwen3.5:4b
 
 ## Run locally
 
-### 1) Check setup
+### Quick start (Windows)
+1. Install Python 3.10+ and Ollama.
+2. Pull a local model:
+   ```bash
+   ollama pull qwen3.5:4b
+   ```
+3. Double-click `run_status.bat` to check setup.
+4. Double-click `run_chat.bat` to start chatting.
 
+### Command line
+
+#### 1) Check setup
 ```bash
 python main.py --status
 ```
 
-### 2) List main AI + sub-agents
-
+#### 2) List main AI + sub-agents
 ```bash
 python main.py --list
 ```
 
-### 3) Ask a task (auto-routed by J.A.R.V.I.S.)
-
+#### 3) Ask a task (auto-routed by J.A.R.V.I.S.)
 ```bash
 python main.py --ask "Create a plan for building a login system"
 ```
 
-### 4) Force a specific sub-agent
-
+#### 4) Force a specific sub-agent
 ```bash
 python main.py --agent homer --ask "Write a Python function to validate an email address"
 python main.py --agent karen-security --ask "Review password reset security risks"
 ```
 
-### 5) Interactive chat mode
-
+#### 5) Interactive chat mode
 ```bash
 python main.py --chat
+```
+
+Mac/Linux:
+```bash
+./run_chat.sh
 ```
 
 Chat commands:
