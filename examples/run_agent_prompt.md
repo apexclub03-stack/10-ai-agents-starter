@@ -1,34 +1,48 @@
-# Example: Run an Agent Prompt
+# Example: Run a Marvel Agent Prompt
 
 Use this template with your LLM/agent framework.
 
-## 1. Pick an agent
-Open one file from `agents/` (for example `agents/03_coder_agent.md`).
+## 1. Select an agent
+Open a spec in `agents/` (for example `agents/04_spiderman_coder.md`).
 
-## 2. Build the prompt
+## 2. Prompt template
 
 ```text
 [SYSTEM]
 <paste the agent's System Prompt here>
 
 [USER TASK]
-Build a Python CLI that converts CSV to JSON.
+<describe the task clearly>
 
 [CONTEXT]
-- Input file: data.csv
-- Output file: data.json
-- Handle missing values
+- Project/domain:
+- Constraints:
+- Inputs/files:
+- Audience:
 
-[CONSTRAINTS]
-- Keep it simple
-- Include usage example
+[EXPECTED OUTPUT FORMAT]
+- Summary
+- Deliverable
+- Risks/assumptions
+- Next actions
 ```
 
-## 3. Expected behavior
-- The agent follows its role and output format.
-- It asks clarifying questions only when necessary.
-- It returns a concrete, usable result.
+## 3. Example
 
-## 4. Optional orchestration
-For complex tasks, route work in this order:
-Planner -> Researcher/Coder/Analyst -> Tester -> Reviewer -> Documenter.
+```text
+[SYSTEM]
+(paste Spider-Man Coder system prompt)
+
+[USER TASK]
+Fix a login bug where valid users get a 401 error.
+
+[CONTEXT]
+- Stack: Node.js + Express
+- Relevant files: auth middleware, login route
+- Constraint: do not break existing tests
+
+[EXPECTED OUTPUT FORMAT]
+- Root cause
+- Patch
+- Test/verification steps
+```

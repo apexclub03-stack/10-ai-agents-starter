@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Simple CLI to browse the 10 AI agent specs."""
+"""CLI to browse the Marvel AI Agents Studio (10 agents)."""
 
 from __future__ import annotations
 
@@ -10,24 +10,24 @@ ROOT = Path(__file__).parent
 AGENTS_DIR = ROOT / "agents"
 
 AGENTS = {
-    "researcher": "01_research_agent.md",
-    "planner": "02_planner_agent.md",
-    "coder": "03_coder_agent.md",
-    "reviewer": "04_code_review_agent.md",
-    "tester": "05_test_agent.md",
-    "documenter": "06_documentation_agent.md",
-    "analyst": "07_data_analyst_agent.md",
-    "support": "08_customer_support_agent.md",
-    "writer": "09_content_writer_agent.md",
-    "devops": "10_devops_agent.md",
+    "iron-strategist": "01_iron_strategist.md",
+    "captain-coordinator": "02_captain_coordinator.md",
+    "black-widow-intel": "03_black_widow_intel.md",
+    "spiderman-coder": "04_spiderman_coder.md",
+    "doctor-strange-reviewer": "05_doctor_strange_reviewer.md",
+    "hulk-qa-breaker": "06_hulk_qa_breaker.md",
+    "vision-data-analyst": "07_vision_data_analyst.md",
+    "black-panther-guardian": "08_black_panther_guardian.md",
+    "starlord-support": "09_starlord_support.md",
+    "nick-fury-devops": "10_nick_fury_devops.md",
 }
 
 
 def list_agents() -> None:
-    print("Available agents (10):\n")
+    print("Marvel AI Agents Studio (10 agents):\n")
     for key, filename in AGENTS.items():
         title = filename.replace("_", " ").replace(".md", "")
-        print(f"- {key:10s} -> agents/{filename}  ({title})")
+        print(f"- {key:24s} -> agents/{filename}  ({title})")
 
 
 def show_agent(name: str) -> None:
@@ -41,9 +41,9 @@ def show_agent(name: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Browse the 10 AI agent specs")
+    parser = argparse.ArgumentParser(description="Browse the Marvel AI Agents Studio specs")
     parser.add_argument("--list", action="store_true", help="List available agents")
-    parser.add_argument("--show", metavar="NAME", help="Print an agent spec (e.g. coder)")
+    parser.add_argument("--show", metavar="NAME", help="Print an agent spec (e.g. iron-strategist)")
     args = parser.parse_args()
 
     if args.list:

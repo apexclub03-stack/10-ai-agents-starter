@@ -1,75 +1,101 @@
-# 10 AI Agents Project
+# Marvel AI Agents Studio (10 Agents)
 
-A simple, practical starter project containing **10 AI agent definitions** you can upload to GitHub and extend.
+A professional, framework-agnostic starter kit containing **10 detailed AI agent specifications** inspired by Marvel-style archetypes.
 
-This project is framework-agnostic: each agent is documented with a clear role, inputs, outputs, tools, and a system prompt. You can plug these into your preferred stack (OpenAI, Anthropic, local LLMs, LangChain, CrewAI, AutoGen, etc.).
+This repository is designed for teams and developers who want ready-to-use agent blueprints (roles, responsibilities, workflows, guardrails, and system prompts) that can be integrated into modern AI stacks such as OpenAI, Anthropic, LangChain, CrewAI, AutoGen, or custom orchestrators.
 
-## Agents included
+## Overview
 
-1. **Research Agent** – gathers and summarizes information on a topic
-2. **Planner Agent** – breaks goals into actionable plans
-3. **Coder Agent** – writes and refactors code
-4. **Code Review Agent** – reviews code for bugs, style, and risks
-5. **Test Agent** – generates test cases and test code
-6. **Documentation Agent** – writes README/docs/API notes
-7. **Data Analyst Agent** – analyzes CSV/JSON data and explains insights
-8. **Customer Support Agent** – drafts helpful support replies
-9. **Content Writer Agent** – creates blog/social/marketing content
-10. **DevOps Agent** – helps with CI/CD, Docker, deployment, and ops
+Each agent profile includes:
+- Mission and core responsibilities
+- Ideal use cases
+- Inputs/outputs
+- Suggested tools
+- Operating workflow
+- Guardrails and quality checks
+- Production-ready system prompt
+- Example task prompt
 
-## Project structure
+> Note: This is an original project inspired by Marvel character archetypes. It is not affiliated with or endorsed by Marvel.
+
+## The 10 Agents
+
+| # | Agent | Archetype | Primary Focus |
+|---|---|---|---|
+| 1 | Iron Strategist | Tony Stark-inspired | Technical strategy and architecture decisions |
+| 2 | Captain Coordinator | Captain America-inspired | Planning, prioritization, and team coordination |
+| 3 | Black Widow Intel | Black Widow-inspired | Research, intelligence gathering, and synthesis |
+| 4 | Spider-Man Coder | Spider-Man-inspired | Fast, reliable coding and bug fixing |
+| 5 | Doctor Strange Reviewer | Doctor Strange-inspired | Deep code review and risk analysis |
+| 6 | Hulk QA Breaker | Hulk-inspired | Stress testing, edge cases, and QA |
+| 7 | Vision Data Analyst | Vision-inspired | Data analysis and insight generation |
+| 8 | Black Panther Guardian | Black Panther-inspired | Security, privacy, and compliance review |
+| 9 | Star-Lord Support | Star-Lord-inspired | Customer support and communication |
+| 10 | Nick Fury DevOps | Nick Fury-inspired | DevOps, CI/CD, deployment, and operations |
+
+## Repository Structure
 
 ```text
-my-ai-agents-project/
+.
 ├── README.md
 ├── LICENSE
 ├── .gitignore
 ├── requirements.txt
 ├── main.py
 ├── agents/
-│   ├── 01_research_agent.md
-│   ├── 02_planner_agent.md
-│   ├── 03_coder_agent.md
-│   ├── 04_code_review_agent.md
-│   ├── 05_test_agent.md
-│   ├── 06_documentation_agent.md
-│   ├── 07_data_analyst_agent.md
-│   ├── 08_customer_support_agent.md
-│   ├── 09_content_writer_agent.md
-│   └── 10_devops_agent.md
+│   ├── 01_iron_strategist.md
+│   ├── 02_captain_coordinator.md
+│   ├── 03_black_widow_intel.md
+│   ├── 04_spiderman_coder.md
+│   ├── 05_doctor_strange_reviewer.md
+│   ├── 06_hulk_qa_breaker.md
+│   ├── 07_vision_data_analyst.md
+│   ├── 08_black_panther_guardian.md
+│   ├── 09_starlord_support.md
+│   └── 10_nick_fury_devops.md
 └── examples/
-    └── run_agent_prompt.md
+    ├── run_agent_prompt.md
+    └── team_orchestration.md
 ```
 
-## Quick start
+## Quick Start
 
 ```bash
 python main.py --list
-python main.py --show researcher
+python main.py --show iron-strategist
+python main.py --show spiderman-coder
 ```
 
-## How to use
+## How to Use in Your AI Stack
 
-- Read an agent spec in `agents/`.
-- Copy its **System Prompt** into your LLM/agent framework.
-- Connect the suggested tools (web search, file I/O, code execution, etc.).
-- Use `examples/run_agent_prompt.md` as a template for running tasks.
+1. Select an agent spec from `agents/`.
+2. Copy the **System Prompt** into your LLM/agent runtime.
+3. Attach the recommended tools (search, code tools, DB, ticketing, CI, etc.).
+4. Provide task context using the template in `examples/run_agent_prompt.md`.
+5. For multi-agent workflows, follow `examples/team_orchestration.md`.
 
-## Upload to GitHub
+## Recommended Orchestration Pattern
 
-```bash
-cd my-ai-agents-project
-git init
-git add .
-git commit -m "Initial commit: 10 AI agents project"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-git push -u origin main
-```
+For complex initiatives, use a staged multi-agent flow:
 
-## Next ideas
+1. **Captain Coordinator** defines plan and milestones.
+2. **Black Widow Intel** gathers required context/research.
+3. **Iron Strategist** selects architecture/approach.
+4. **Spider-Man Coder** implements.
+5. **Doctor Strange Reviewer** + **Black Panther Guardian** review quality and security.
+6. **Hulk QA Breaker** validates reliability and edge cases.
+7. **Nick Fury DevOps** prepares deployment/operations.
+8. **Star-Lord Support** prepares user-facing communication.
+9. **Vision Data Analyst** measures outcomes and recommends improvements.
 
-- Add real tool integrations (search, GitHub, DB, browser)
-- Add an orchestrator to route tasks to the right agent
-- Add memory (vector DB) and evaluation tests
-- Build a web UI or CLI chat for the agents
+## Customization
+
+You can adapt each agent by:
+- Changing tone and depth for your domain
+- Adding organization-specific policies and tools
+- Defining stricter output schemas (JSON/YAML)
+- Adding KPIs and evaluation rubrics
+
+## License
+
+This project is licensed under the MIT License. See `LICENSE` for details.
