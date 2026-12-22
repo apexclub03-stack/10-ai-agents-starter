@@ -90,7 +90,7 @@ You can set environment variables (or copy `.env.example`):
 - `MARVEL_AI_PROVIDER=ollama` (default)
 - `MARVEL_AI_MODEL=qwen3.5:4b` (default)
 - `OLLAMA_HOST=http://localhost:11434` (default)
-- `MARVEL_AI_TIMEOUT=180`
+- `MARVEL_AI_TIMEOUT=300`
 
 You can also pass CLI overrides:
 

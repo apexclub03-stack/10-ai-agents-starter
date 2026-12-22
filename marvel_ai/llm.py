@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import socket
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -16,7 +17,7 @@ class LLMConfig:
     provider: str = "ollama"
     model: str = "qwen3.5:4b"
     host: str = "http://localhost:11434"
-    timeout: int = 180
+    timeout: int = 300
 
     @classmethod
     def from_env(cls) -> "LLMConfig":
@@ -56,7 +57,19 @@ class OllamaClient:
                 f"Ollama request failed ({e.code}). Is the model '{self.config.model}' installed? "
                 f"Details: {detail[:300]}"
             ) from e
+        except (TimeoutError, socket.timeout) as e:
+            raise LLMError(
+                f"Ollama request timed out after {self.config.timeout}s while using model '{self.config.model}'. "
+                "The model may still be loading. Try again, use a smaller model (e.g. qwen3:4b), "
+                "or increase MARVEL_AI_TIMEOUT."
+            ) from e
         except urllib.error.URLError as e:
+            # Some urllib/socket timeout cases surface as URLError.
+            if isinstance(getattr(e, "reason", None), (TimeoutError, socket.timeout)):
+                raise LLMError(
+                    f"Ollama request timed out after {self.config.timeout}s while using model '{self.config.model}'. "
+                    "Try again, use a smaller model (e.g. qwen3:4b), or increase MARVEL_AI_TIMEOUT."
+                ) from e
             raise LLMError(
                 "Could not connect to Ollama at "
                 f"{self.config.host}. Start Ollama and make sure a local model is installed. "
