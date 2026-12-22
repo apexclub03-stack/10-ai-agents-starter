@@ -1,6 +1,5 @@
-# No external dependencies required for the basic catalog.
-# Add your agent framework dependencies here, for example:
-# openai
-# anthropic
-# langchain
-# crewai
+# No Python packages required.
+# This project uses local Ollama via HTTP (standard library urllib).
+#
+# Optional (only if you want to load .env files automatically):
+# python-dotenv
