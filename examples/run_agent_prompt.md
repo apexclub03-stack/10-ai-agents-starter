@@ -1,9 +1,9 @@
-# Example: Run a Marvel Agent Prompt
+# Example: Run a MARVEL AI Agent Prompt
 
 Use this template with your LLM/agent framework.
 
 ## 1. Select an agent
-Open a spec in `agents/` (for example `agents/04_spiderman_coder.md`).
+Open a spec in `agents/` (for example `agents/04_homer_agent.md`).
 
 ## 2. Prompt template
 
@@ -31,18 +31,18 @@ Open a spec in `agents/` (for example `agents/04_spiderman_coder.md`).
 
 ```text
 [SYSTEM]
-(paste Spider-Man Coder system prompt)
+(paste H.O.M.E.R. system prompt)
 
 [USER TASK]
-Fix a login bug where valid users get a 401 error.
+Fix a login bug where valid users receive a 401 error.
 
 [CONTEXT]
 - Stack: Node.js + Express
 - Relevant files: auth middleware, login route
-- Constraint: do not break existing tests
+- Constraint: preserve existing tests
 
 [EXPECTED OUTPUT FORMAT]
 - Root cause
 - Patch
-- Test/verification steps
+- Verification steps
 ```
